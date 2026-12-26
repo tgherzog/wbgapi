@@ -60,7 +60,7 @@ def fetch(id,economies=[],time=[],db=None):
             row.time = {}
             try:
                 st = ';'.join(['{}~{}'.format(row.id,elem) for elem in time])
-                for row2 in w.metdata('sources/{source}/Series-Time/{series}/metadata', ['series'], source=db, series=st):
+                for row2 in w.metadata('sources/{source}/Series-Time/{series}/metadata', ['series'], source=db, series=st):
                     row.time[row2.id.split('~')[1]] = row2.metadata['Series-Time']
             except:
                 pass

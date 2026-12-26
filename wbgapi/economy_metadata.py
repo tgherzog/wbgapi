@@ -50,7 +50,7 @@ def fetch(id,series=[],db=None):
             row.series = {}
             # requests for non-existing data throw malformed responses so we must catch for them
             try:
-                cs = ';'.join(['{}~{}'.format(row.id,elem) for elem in series[n:n+pg_size]])
+                cs = ';'.join(['{}~{}'.format(row.id,elem) for elem in series])
                 for row2 in w.metadata('sources/{source}/Country-Series/{series}/metadata', ['series'], source=db, series=cs):
                     row.series[row2.id.split('~')[1]] = row2.metadata['Country-Series']
             except:
